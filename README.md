@@ -41,5 +41,3 @@ python -m compileall -q local3060 deploy participant cloud dpo3 pilot3d experime
 - **云端训练**  将含 Schema 和数据的整个训练-验证-数据集目录及样例放到 cloud/ 下。在 Linux 上以 cloud/ 为工作目录。scripts/verify_upload.py 只校验原上传包，克隆源码后跳过此步。
 - **DPO 检查**  将原实验的 data/ 和 sft/ 目录放入 dpo3/，在配好 PyTorch 和 Transformers 的环境中进入 dpo3/，执行 python test_local.py。重新构建数据时，build_dpo3.py 还依赖原 submission/AI*ln7/evidence/report_records/ 及 cloud_downloads/full_all_adapter.tar.gz，会重新生成部分实验源码，建议在独立副本中运行。
 - **复算指标**  在 experiment_records/dpo3_final/ 放入 dpo3_final_experiment.tar.gz 与 val_groups.json，安装 NumPy 后运行 python experiment_records/dpo3_final/analyze.py。脚本会校验归档摘要并重算汇总表和配对区间。
-
-API 密钥通过环境变量 EVALUATION_API_KEY 提供。推送前请确认赛题代码与资料的授权范围。
